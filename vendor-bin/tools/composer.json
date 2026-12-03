@@ -25,5 +25,9 @@
         "symfony": {
             "require": "^7.4 || ^8.0"
         }
+    },
+    "conflict": {
+        "symfony/config": ">=8.0",
+        "symfony/dependency-injection": ">=8.0"
     }
 }
