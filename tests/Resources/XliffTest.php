@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the NucleosProfileBundle package.
- *
  * (c) Christian Gripp <mail@core23.de>
  *
  * For the full copyright and license information, please view the LICENSE
@@ -14,6 +12,7 @@ declare(strict_types=1);
 namespace Nucleos\ProfileBundle\Tests\Resources;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Translation\Exception\InvalidResourceException;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
@@ -32,15 +31,13 @@ final class XliffTest extends TestCase
         $this->loader = new XliffFileLoader();
     }
 
-    /**
-     * @dataProvider provideXliffCases
-     */
+    #[DataProvider('provideXliffCases')]
     public function testXliff(string $locale): void
     {
         $this->validateXliff($locale);
 
         if (\count($this->errors) > 0) {
-            self::fail(sprintf('Unable to parse xliff files: %s', implode(', ', $this->errors)));
+            self::fail(\sprintf('Unable to parse xliff files: %s', implode(', ', $this->errors)));
         }
     }
 
@@ -49,7 +46,7 @@ final class XliffTest extends TestCase
      */
     public static function provideXliffCases(): iterable
     {
-        $files = glob(sprintf('%s/*.xlf', __DIR__.'/../../src/Resources/translations'));
+        $files = glob(\sprintf('%s/*.xlf', __DIR__.'/../../src/Resources/translations'));
 
         if (false === $files) {
             return;
@@ -69,7 +66,7 @@ final class XliffTest extends TestCase
 
             self::assertGreaterThan(0, $catalogue->getResources());
         } catch (InvalidResourceException $e) {
-            $this->errors[] = sprintf('%s => %s', $locale, $e->getMessage());
+            $this->errors[] = \sprintf('%s => %s', $locale, $e->getMessage());
         }
     }
 }

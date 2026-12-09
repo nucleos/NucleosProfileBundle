@@ -1,8 +1,6 @@
 <?php
 
 /*
- * This file is part of the NucleosProfileBundle package.
- *
  * (c) Christian Gripp <mail@core23.de>
  *
  * For the full copyright and license information, please view the LICENSE
@@ -20,6 +18,13 @@ use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 final class ProfileChangeListener implements EventSubscriberInterface
 {
+    private readonly EventDispatcherInterface $eventDispatcher;
+
+    public function __construct(EventDispatcherInterface $eventDispatcher)
+    {
+        $this->eventDispatcher = $eventDispatcher;
+    }
+
     /**
      * @return array<string, string>
      */
@@ -30,9 +35,9 @@ final class ProfileChangeListener implements EventSubscriberInterface
         ];
     }
 
-    public function profileChanged(FilterUserResponseEvent $event, string $eventName, EventDispatcherInterface $eventDispatcher): void
+    public function profileChanged(FilterUserResponseEvent $event): void
     {
-        $eventDispatcher->dispatch(new UserEvent($event->getUser(), $event->getRequest()), NucleosUserEvents::USER_LOCALE_CHANGED);
-        $eventDispatcher->dispatch(new UserEvent($event->getUser(), $event->getRequest()), NucleosUserEvents::USER_TIMEZONE_CHANGED);
+        $this->eventDispatcher->dispatch(new UserEvent($event->getUser(), $event->getRequest()), NucleosUserEvents::USER_LOCALE_CHANGED);
+        $this->eventDispatcher->dispatch(new UserEvent($event->getUser(), $event->getRequest()), NucleosUserEvents::USER_TIMEZONE_CHANGED);
     }
 }

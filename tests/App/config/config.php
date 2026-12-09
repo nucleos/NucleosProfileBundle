@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the NucleosProfileBundle package.
- *
  * (c) Christian Gripp <mail@core23.de>
  *
  * For the full copyright and license information, please view the LICENSE
@@ -13,6 +11,7 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
+use Doctrine\DBAL\Connection;
 use Nucleos\ProfileBundle\Tests\App\Entity\TestGroup;
 use Nucleos\ProfileBundle\Tests\App\Entity\TestUser;
 use Nucleos\UserBundle\Model\UserInterface;
@@ -25,11 +24,19 @@ return static function (ContainerConfigurator $containerConfigurator): void {
 
     $containerConfigurator->extension('framework', ['session' => ['storage_factory_id' => 'session.storage.factory.mock_file', 'handler_id' => null]]);
 
+    $containerConfigurator->extension('framework', [
+        'mailer' => [
+            'dsn'      => 'null://null',
+        ],
+    ]);
+
     $containerConfigurator->extension('twig', ['strict_variables' => true]);
 
-    $containerConfigurator->extension('twig', ['exception_controller' => null]);
+    $containerConfigurator->extension('doctrine', ['dbal' => ['url' => 'sqlite:///%kernel.cache_dir%/data.db', 'logging' => false]]);
 
-    $containerConfigurator->extension('doctrine', ['dbal' => ['url' => 'sqlite:///%kernel.cache_dir%/data.db', 'logging' => false, 'use_savepoints' => true]]);
+    if (method_exists(Connection::class, 'getEventManager')) {
+        $containerConfigurator->extension('doctrine', ['dbal' => ['use_savepoints' => true]]);
+    }
 
     $containerConfigurator->extension('doctrine', ['orm' => [
         'auto_mapping' => true,
@@ -67,7 +74,10 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         'algorithm'        => 'plaintext',
     ]]]);
 
-    $containerConfigurator->extension('nucleos_user', ['db_driver' => 'orm']);
+    // TODO: Remove when dropping support of NucleosUserBundle 3
+    if (class_exists('\Nucleos\UserBundle\Action\CheckEmailAction')) {
+        $containerConfigurator->extension('nucleos_user', ['db_driver' => 'orm']);
+    }
 
     $containerConfigurator->extension('nucleos_user', ['firewall_name' => 'main']);
 
@@ -77,5 +87,9 @@ return static function (ContainerConfigurator $containerConfigurator): void {
 
     $containerConfigurator->extension('nucleos_user', ['group' => ['group_class' => TestGroup::class]]);
 
-    $containerConfigurator->extension('nucleos_user', ['loggedin' => ['route' => 'home']]);
+    $containerConfigurator->extension('nucleos_user', ['loggedin' => ['route' => 'nucleos_user_update_security']]);
+
+    $containerConfigurator->extension('nucleos_profile', ['registration' => ['confirmation' => ['enabled' => true, 'from_email' => 'no-reply@example.com']]]);
+
+    $containerConfigurator->extension('dama_doctrine_test', ['enable_static_connection' => true, 'enable_static_meta_data_cache' => true, 'enable_static_query_cache' => true]);
 };

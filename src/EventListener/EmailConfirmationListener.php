@@ -1,8 +1,6 @@
 <?php
 
 /*
- * This file is part of the NucleosProfileBundle package.
- *
  * (c) Christian Gripp <mail@core23.de>
  *
  * For the full copyright and license information, please view the LICENSE
@@ -14,6 +12,7 @@ namespace Nucleos\ProfileBundle\EventListener;
 use Nucleos\ProfileBundle\Event\UserFormEvent;
 use Nucleos\ProfileBundle\Mailer\RegistrationMailer;
 use Nucleos\ProfileBundle\NucleosProfileEvents;
+use Nucleos\UserBundle\Model\UserInterface;
 use Nucleos\UserBundle\Util\TokenGenerator;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -42,9 +41,6 @@ final class EmailConfirmationListener implements EventSubscriberInterface
         $this->requestStack        = $requestStack;
     }
 
-    /**
-     * @return array<string, string>
-     */
     public static function getSubscribedEvents(): array
     {
         return [
@@ -52,6 +48,9 @@ final class EmailConfirmationListener implements EventSubscriberInterface
         ];
     }
 
+    /**
+     * @param UserFormEvent<UserInterface> $event
+     */
     public function onRegistrationSuccess(UserFormEvent $event): void
     {
         $user = $event->getUser();

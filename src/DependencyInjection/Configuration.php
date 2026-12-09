@@ -1,8 +1,6 @@
 <?php
 
 /*
- * This file is part of the NucleosProfileBundle package.
- *
  * (c) Christian Gripp <mail@core23.de>
  *
  * For the full copyright and license information, please view the LICENSE
@@ -31,7 +29,6 @@ final class Configuration implements ConfigurationInterface
 
     private function addRegistrationSection(ArrayNodeDefinition $node): void
     {
-        /** @psalm-suppress UndefinedInterfaceMethod */
         $node
             ->children()
                 ->arrayNode('registration')
@@ -52,7 +49,6 @@ final class Configuration implements ConfigurationInterface
 
     private function addServiceSection(ArrayNodeDefinition $node): void
     {
-        /** @psalm-suppress UndefinedInterfaceMethod */
         $node
             ->addDefaultsIfNotSet()
             ->children()

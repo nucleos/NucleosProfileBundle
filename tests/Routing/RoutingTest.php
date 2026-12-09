@@ -1,8 +1,6 @@
 <?php
 
 /*
- * This file is part of the NucleosProfileBundle package.
- *
  * (c) Christian Gripp <mail@core23.de>
  *
  * For the full copyright and license information, please view the LICENSE
@@ -11,6 +9,7 @@
 
 namespace Nucleos\ProfileBundle\Tests\Routing;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Routing\Loader\PhpFileLoader;
@@ -19,10 +18,9 @@ use Symfony\Component\Routing\RouteCollection;
 final class RoutingTest extends TestCase
 {
     /**
-     * @dataProvider provideLoadRoutingCases
-     *
      * @param string[] $methods
      */
+    #[DataProvider('provideLoadRoutingCases')]
     public function testLoadRouting(string $routeName, string $path, array $methods): void
     {
         $locator = new FileLocator();
@@ -37,7 +35,7 @@ final class RoutingTest extends TestCase
         $collection->addCollection($subCollection);
 
         $route = $collection->get($routeName);
-        self::assertNotNull($route, sprintf('The route "%s" should exists', $routeName));
+        self::assertNotNull($route, \sprintf('The route "%s" should exists', $routeName));
         self::assertSame($path, $route->getPath());
         self::assertSame($methods, $route->getMethods());
     }
