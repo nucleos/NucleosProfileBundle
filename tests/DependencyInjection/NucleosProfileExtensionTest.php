@@ -1,8 +1,8 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the NucleosProfileBundle package.
- *
  * (c) Christian Gripp <mail@core23.de>
  *
  * For the full copyright and license information, please view the LICENSE
@@ -79,7 +79,7 @@ EOF;
 
     private function assertAlias(string $value, string $key): void
     {
-        self::assertSame($value, (string) $this->configuration->getAlias($key), sprintf('%s alias is correct', $key));
+        self::assertSame($value, (string) $this->configuration->getAlias($key), \sprintf('%s alias is correct', $key));
     }
 
     private function assertHasDefinition(string $id): void

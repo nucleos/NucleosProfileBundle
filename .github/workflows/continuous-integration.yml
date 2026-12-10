@@ -13,7 +13,7 @@ jobs:
     uses: "nucleos/actions/.github/workflows/continuous-integration.yml@main"
     with:
       PHP_EXTENSIONS: "mbstring, json, mongodb"
-      SYMFONY_KERNEL: "Nucleos\\ProfileBundle\\Tests\\App\\AppKernel"
-      SYMFONY_VERSIONS: "6.4,7.0"
+      PHP_VERSIONS: "8.3,8.4,8.5"
+      SYMFONY_VERSIONS: "7.4,8.1"
     secrets:
       CODECOV_TOKEN: "${{ secrets.CODECOV_TOKEN }}"

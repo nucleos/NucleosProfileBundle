@@ -1,8 +1,8 @@
 <?php
 
+declare(strict_types=1);
+
 /*
- * This file is part of the NucleosProfileBundle package.
- *
  * (c) Christian Gripp <mail@core23.de>
  *
  * For the full copyright and license information, please view the LICENSE
@@ -87,6 +87,9 @@ final class RegistrationAction
         ]));
     }
 
+    /**
+     * @param FormInterface<UserInterface> $form
+     */
     private function updateUser(Request $request, UserInterface $user, FormInterface $form): Response
     {
         $event = new UserFormEvent($user, $form, $request);
@@ -106,6 +109,9 @@ final class RegistrationAction
         return $response;
     }
 
+    /**
+     * @return FormInterface<UserInterface>
+     */
     private function createForm(UserInterface $user): FormInterface
     {
         return $this->formFactory
